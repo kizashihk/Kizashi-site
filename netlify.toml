@@ -1,0 +1,5 @@
+# Netlify reads this file on every deploy from Git.
+# Only the contents of site/ are published. README.md and this file stay
+# in the repository and are never served on kizashi.co.
+[build]
+  publish = "site"

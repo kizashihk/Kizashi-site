@@ -4,9 +4,12 @@ Revised copy of the Kizashi launch page, brought in line with the December
 2026 brand guideline. The previous version is untouched in `Kizashi-Site/`
 and is what is currently live.
 
-    index.html        -> served at kizashi.co/
-    kizashi-assets/   -> plates, fonts, favicons (unchanged)
-    _redirects        -> Netlify rule: kizashi.co/kizashi -> kizashi.co/
+    site/index.html        -> served at kizashi.co/
+    site/kizashi-assets/   -> plates, fonts, favicons
+    site/_redirects        -> Netlify rule: kizashi.co/kizashi -> kizashi.co/
+    netlify.toml           -> tells Netlify to publish site/ only
+
+Only the `site/` folder is published. This README is not.
 
 ## What changed from `Kizashi-Site/`
 
@@ -29,7 +32,7 @@ and is what is currently live.
 
 ## Before sending traffic
 
-`window.KIZASHI` at the top of index.html is still blank: Meta Pixel ID,
+`window.KIZASHI` at the top of site/index.html is still blank: Meta Pixel ID,
 GA4 ID and the Mailchimp form URL.
 
 Until `mailchimpUrl` is filled in, the form does NOT show "You are on the
@@ -38,23 +41,18 @@ Instagram, because nothing is being saved. Once the URL is in, the form
 sends EMAIL and REF (the `?ref=` tag from an ad link) and shows the
 confirmation panel. The Mailchimp audience needs one merge tag, REF.
 
-## Deploying
-
-Drag this whole folder onto the existing kizashi.co site in Netlify
-(Deploys tab), which replaces the live version.
 
 ## Working in this repository
 
 This repository holds the site exactly as deployed to kizashi.co on
-2026-12-28. There is no build step: `index.html` is the page, and
-`kizashi-assets/` holds its images, fonts and icons.
+2026-12-28. There is no build step: `site/index.html` is the page, and
+`site/kizashi-assets/` holds its images, fonts and icons.
 
 Analytics and the mailing list are switched on by filling in the three
-values in `window.KIZASHI` near the top of `index.html`. The tracking code
+values in `window.KIZASHI` near the top of `site/index.html`. The tracking code
 that reads them is already in the page (search for `fbq(` and `gtag(`).
 `KZ-01` survives only as the internal analytics `content_name`; it must not
 appear in anything a visitor sees.
 
-Once the Netlify project is linked to this repository, a push to `main`
-deploys to kizashi.co. Until then, deploys are still made by dragging the
-folder onto the project's Deploys page.
+The Netlify project is linked to this repository: a push to `main` deploys
+to kizashi.co.
