@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kizashi — Boxer brief, kinari. Made in Japan.</title>
+<meta name="description" content="Kizashi. One boxer brief in kinari, knitted in Ichinomiya, Japan on small-diameter machines from organic Ultimate Pima cotton. Sign up to be first to know when the first run is released.">
+<link rel="canonical" href="https://kizashi.co/">
+<meta name="theme-color" content="#F4EFE6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kizashi — Boxer brief, kinari. Made in Japan.">
+<meta property="og:description" content="A rare cotton, a seventy-year-old knitting works in Ichinomiya, and one garment.">
+<meta property="og:url" content="https://kizashi.co/">
+<meta property="og:image" content="https://kizashi.co/kizashi-assets/mill-01-machines.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- ════════════════════════════════════════════════════════════════════
+     KIZASHI — SITE CONFIG
+     Fill in these three values and everything else wires itself up.
+     Leave any of them blank and that piece stays switched off, so the
+     page is safe to publish before the accounts exist.
+     ═══════════════════════════════════════════════════════════════════ -->
+<script>
+window.KIZASHI = {
+  // Meta Pixel ID for Kizashi — its own, not the INSP one.
+  pixelId: '',
+
+  // GA4 Measurement ID for Kizashi, e.g. 'G-XXXXXXXXXX'.
+  ga4Id: '',
+
+  // Mailchimp form action URL for the Kizashi list. Get it from
+  // Audience → Signup Forms → Embedded Forms, and change &amp; to &.
+  // Looks like: https://LIST.usNN.list-manage.com/subscribe/post?u=...&id=...
+  // The audience needs one merge tag, REF (plain text). The form sends
+  // the email address and REF only. Until this is filled in, the form
+  // tells the visitor sign-ups are not open yet; nothing is saved.
+  mailchimpUrl: ''
+};
+</script>
+
+<!-- Meta Pixel -->
+<script>
+(function () {
+  var id = window.KIZASHI && window.KIZASHI.pixelId;
+  if (!id) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', id);
+  fbq('track', 'PageView');
+  fbq('track', 'ViewContent', { content_name: 'KZ-01', content_category: 'kizashi' });
+})();
+</script>
+
+<!-- Google Analytics 4 -->
+<script>
+(function () {
+  var id = window.KIZASHI && window.KIZASHI.ga4Id;
+  if (!id) return;
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+  document.head.appendChild(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', id);
+})();
+</script>
+
+<link rel="icon" href="kizashi-assets/favicon.ico" sizes="any">
+<link rel="icon" href="kizashi-assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="kizashi-assets/apple-touch-icon.png">
+
+<link rel="preload" href="kizashi-assets/fonts/Spectral-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="kizashi-assets/fonts/Spectral-Italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="kizashi-assets/fonts/DMMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+
+<style>
+/* ── Fonts ─────────────────────────────────────────────────────────────── */
+@font-face { font-family:'Spectral'; font-style:normal; font-weight:400; src:url('kizashi-assets/fonts/Spectral-Regular.woff2') format('woff2'); font-display:swap; }
+@font-face { font-family:'Spectral'; font-style:italic; font-weight:400; src:url('kizashi-assets/fonts/Spectral-Italic.woff2') format('woff2'); font-display:swap; }
+@font-face { font-family:'Spectral'; font-style:normal; font-weight:600; src:url('kizashi-assets/fonts/Spectral-SemiBold.woff2') format('woff2'); font-display:swap; }
+@font-face { font-family:'DM Mono'; font-style:normal; font-weight:400; src:url('kizashi-assets/fonts/DMMono-Regular.woff2') format('woff2'); font-display:swap; }
+@font-face { font-family:'Shippori Mincho'; font-style:normal; font-weight:500; src:url('kizashi-assets/fonts/ShipporiMincho-Medium.woff2') format('woff2'); font-display:swap; }
+
+/* ── Tokens ────────────────────────────────────────────────────────────── */
+:root{
+  --paper:#F4EFE6;
+  --paper2:#EFE9DC;
+  --sumi:#1B1815;
+  --stone:#7A6F65;
+  --hair:rgba(27,24,21,0.4);
+  --hair-rev:rgba(244,239,230,0.5);
+  --rev-caption:rgba(244,239,230,0.85);
+  --rev-label:rgba(244,239,230,0.7);
+  --serif:'Spectral', Georgia, serif;
+  --mono:'DM Mono', ui-monospace, monospace;
+  --jp:'Shippori Mincho', 'Spectral', serif;
+  --gutter:clamp(20px,4vw,56px);
+  /* Width of the fixed rail at the current breakpoint; 0 when it is hidden. */
+  --band:0px;
+  /* Left padding keeps the text column clear of the rail. The centred
+     container already supplies some margin, so only the shortfall is added,
+     and it never drops below the normal page gutter. Chapter 06's left bleed
+     is derived from this same value — the two must never diverge. */
+  --padL:var(--gutter);
+}
+
+/* ── Reset / base ──────────────────────────────────────────────────────── */
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+html,body{
+  margin:0; padding:0;
+  background:var(--paper); color:var(--sumi);
+  font-family:var(--serif); font-size:16px; line-height:1.7;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+::selection{ background:var(--sumi); color:var(--paper); }
+a{ color:inherit; text-decoration:none; }
+a:hover{ color:var(--sumi); }
+input,button{ font:inherit; color:inherit; }
+img{ max-width:100%; }
+hr{ height:0.5px; background:var(--hair); border:none; margin:0; }
+.page{ background:var(--paper); overflow-x:hidden; }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *{ transition:none !important; }
+}
+
+/* ── Type primitives ───────────────────────────────────────────────────── */
+.m1{ font-family:var(--mono); font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:var(--stone); }
+.m2{ font-family:var(--mono); font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--stone); }
+.jp{ font-family:var(--jp); font-weight:500; font-size:15px; color:var(--stone); margin:0 0 32px; }
+h1{ font-style:italic; font-weight:400; font-size:clamp(52px,8.5vw,118px); line-height:0.94; letter-spacing:-0.02em; margin:0; }
+h2{ font-style:italic; font-weight:400; font-size:clamp(34px,5vw,64px); line-height:1.02; letter-spacing:-0.022em; margin:0 0 8px; }
+h3{ font-style:italic; font-weight:400; font-size:clamp(30px,3.4vw,42px); line-height:1.05; letter-spacing:-0.019em; margin:0 0 20px; }
+.lede{ font-style:italic; font-size:clamp(19px,2vw,22px); line-height:1.5; letter-spacing:-0.009em; color:var(--stone); margin:0; }
+.body{ font-size:16px; line-height:1.7; margin:0 0 16px; max-width:44ch; }
+.body:last-child{ margin-bottom:0; }
+.body.gap{ margin-bottom:32px; }
+.body b{ font-weight:600; }
+.cap{ font-style:italic; font-size:13.5px; line-height:1.65; color:var(--stone); }
+
+/* ── Left rail ─────────────────────────────────────────────────────────── */
+.rail{
+  position:fixed; left:0; top:0; bottom:0; z-index:30;
+  display:flex; flex-direction:column; justify-content:center;
+  width:40px; gap:14px; align-items:center; background:transparent;
+}
+.rail a{
+  font-family:var(--mono); font-size:11px; letter-spacing:1px;
+  text-transform:uppercase; transition:color 120ms ease; color:var(--stone);
+  display:flex; gap:10px; align-items:baseline;
+}
+.rail a.is-active{ color:var(--sumi); }
+.rail a.on-sumi{ color:rgba(244,239,230,0.75); }
+.rail a.on-sumi.is-active{ color:var(--paper); }
+.rail .rail-name{ display:none; }
+@media (max-width:700px){ .rail{ display:none; } }
+@media (min-width:701px){
+  :root{
+    --band:40px;
+    --padL:max(var(--gutter), calc(var(--band) + var(--gutter) - (100vw - min(1400px, 100vw)) / 2));
+  }
+}
+@media (min-width:1380px){
+  :root{ --band:150px; }
+  .rail{ width:150px; padding:0 0 0 30px; gap:12px; align-items:stretch; }
+  .rail a{ letter-spacing:1.8px; }
+  .rail .rail-name{ display:inline; }
+}
+
+/* ── Layout ────────────────────────────────────────────────────────────── */
+main{ max-width:1400px; margin:0 auto; padding:0 var(--gutter); padding-left:var(--padL); }
+.two{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:clamp(28px,4vw,72px); align-items:start; }
+.two.narrow{ grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); }
+.stack{ display:flex; flex-direction:column; gap:clamp(24px,3vw,40px); }
+section{ padding:clamp(72px,10vh,120px) 0; }
+
+/* ── Header ────────────────────────────────────────────────────────────── */
+header{ display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center; padding:26px 0 18px; border-bottom:0.5px solid var(--hair); }
+.nav{ display:flex; gap:clamp(14px,2vw,28px); align-items:center; }
+.nav a.reserve{ color:var(--sumi); border-bottom:0.5px solid var(--hair); padding-bottom:3px; }
+
+/* ── Folio row ─────────────────────────────────────────────────────────── */
+.folio{ display:flex; gap:18px; align-items:baseline; margin-bottom:clamp(28px,4vw,48px); }
+.folio hr{ flex:1; }
+
+/* ── Plates ────────────────────────────────────────────────────────────── */
+figure{ margin:0; }
+/* height:auto is load-bearing — without it the img's height attribute wins as a
+   presentational hint and aspect-ratio never applies, so every plate renders at
+   its intrinsic pixel height in a narrow column. */
+.plate{ width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; display:block; filter:saturate(0.92); }
+.plate.photo{ aspect-ratio:3/4; filter:saturate(0.9); }
+.plate.plain{ filter:none; }
+figcaption{ display:flex; gap:14px; margin-top:14px; align-items:baseline; }
+figcaption .m2, .cap-grid .m2{ flex:none; }
+.cap-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px clamp(24px,4vw,56px); margin-top:14px; align-items:start; }
+.cap-grid > span{ display:flex; gap:14px; align-items:baseline; }
+
+/* ── 01 ────────────────────────────────────────────────────────────────── */
+#ch1{ min-height:88vh; padding:clamp(40px,7vh,80px) 0 96px; display:flex; flex-direction:column; justify-content:center; }
+#ch1 .two{ grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:clamp(28px,4vw,64px); align-items:end; }
+#ch1 .rule{ margin:36px 0 24px; width:80px; }
+#ch1 .lede{ max-width:34ch; }
+
+/* ── 03 ────────────────────────────────────────────────────────────────── */
+.lead-plate{ margin:0 0 clamp(28px,4vw,48px); }
+.lead-plate img{ width:100%; height:72vh; min-height:340px; object-fit:cover; object-position:50% 50%; display:block; filter:saturate(0.9); }
+.noted{ border-top:0.5px solid var(--hair); padding-top:20px; }
+.noted .kanji{ font-family:var(--jp); font-weight:500; font-size:clamp(28px,4vw,42px); line-height:1.2; margin:0 0 10px; color:var(--sumi); }
+
+/* ── 04 ────────────────────────────────────────────────────────────────── */
+.quote{ margin:0; background:var(--paper2); padding:clamp(24px,3vw,36px); }
+.quote p:first-child{ margin:0 0 18px; }
+.quote p:last-child{ font-style:italic; font-size:15px; line-height:1.75; margin:0; }
+.chain{ border-top:0.5px solid var(--hair); padding-top:28px; }
+.chain-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:clamp(20px,3vw,40px); }
+.chain-grid > div{ border-top:0.5px solid var(--hair); padding-top:16px; }
+.chain-grid .m2{ color:var(--sumi); margin:0 0 10px; }
+.chain-grid .name{ font-style:italic; font-size:18px; line-height:1.3; margin:0 0 8px; }
+.chain-grid .cap{ margin:0; }
+
+/* ── 05 · reverse panel ────────────────────────────────────────────────── */
+#ch6{
+  background:var(--sumi); color:var(--paper);
+  margin:clamp(40px,6vw,80px) calc(-1 * var(--gutter));
+  margin-left:calc(-1 * var(--padL));
+  padding:clamp(64px,9vh,110px) var(--gutter);
+  padding-left:var(--padL);
+}
+#ch6 .inner{ max-width:1400px; margin:0 auto; position:relative; }
+/* Between roughly 1400 and 1700px the centred container's own left margin is
+   narrower than the 150px rail, so the panel's left edge lands part-way across
+   the rail labels and slices them in two — half in paper ink on cream, half in
+   paper ink on sumi. Across that band only, carry the panel's ground out to the
+   viewport edge so the rail sits wholly on sumi and the ink inversion reads as
+   intended. Left-hand overflow is clipped rather than scrollable, and every
+   other width keeps the container-aligned edge the handoff specifies. */
+@media (min-width:1400px) and (max-width:1699.98px){
+  #ch6{ position:relative; }
+  #ch6::before{
+    content:''; position:absolute; top:0; bottom:0; right:100%;
+    width:100vw; background:var(--sumi);
+  }
+}
+#ch6 hr{ background:var(--hair-rev); }
+#ch6 .m1, #ch6 .m2{ color:var(--rev-label); }
+#ch6 h2{ color:var(--paper); }
+#ch6 .jp{ color:var(--rev-label); }
+#ch6 .body{ color:var(--paper); }
+#ch6 .cap{ color:var(--rev-caption); }
+
+/* ── 06 ────────────────────────────────────────────────────────────────── */
+.sizes{ border-top:0.5px solid var(--hair); padding-top:20px; margin-bottom:32px; }
+.sizes .m2{ margin:0 0 16px; }
+.size-row{ display:flex; flex-wrap:wrap; gap:10px; }
+.size-btn{
+  background:transparent; color:var(--sumi);
+  border:0.5px solid var(--hair); padding:13px 22px;
+  font-family:var(--mono); font-size:11px; letter-spacing:1.8px; text-transform:uppercase;
+  cursor:pointer; transition:background 120ms ease, color 120ms ease;
+}
+.size-btn[aria-pressed="true"]{ background:var(--sumi); color:var(--paper); }
+.sizes .cap{ margin:16px 0 0; }
+.cta{ display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+.sumi-btn{
+  background:var(--sumi); color:var(--paper); border:none; padding:16px 34px;
+  font-family:var(--mono); font-size:11px; letter-spacing:1.8px; text-transform:uppercase;
+  display:inline-block; cursor:pointer;
+}
+.sumi-btn:hover{ color:var(--paper); }
+#ch2 figcaption + img{ margin-top:clamp(24px,3vw,40px); }
+
+/* ── 07 ────────────────────────────────────────────────────────────────── */
+.col-head{ font-family:var(--mono); font-size:11px; letter-spacing:1.8px; text-transform:uppercase; color:var(--sumi); margin:0 0 20px; }
+.spec{ display:flex; justify-content:space-between; gap:20px; border-top:0.5px solid var(--hair); padding:12px 0; }
+.spec:last-of-type{ border-bottom:0.5px solid var(--hair); }
+.spec .val{ font-style:italic; font-size:13.5px; text-align:right; }
+.spec .val.tbd{ color:var(--stone); }
+#ch7 .note{ margin:24px 0 0; }
+
+/* ── 08 ────────────────────────────────────────────────────────────────── */
+.reserve-form{ display:flex; flex-direction:column; gap:22px; }
+.reserve-form label{ display:block; }
+.reserve-form .m2{ display:block; margin-bottom:8px; }
+.reserve-form input{
+  width:100%; background:transparent; border:none; border-bottom:0.5px solid var(--hair);
+  padding:8px 0; font-family:var(--serif); font-size:16px; outline:none; border-radius:0;
+}
+.reserve-form input:focus-visible{ border-bottom-color:var(--sumi); }
+.reserve-form .size-readout .m2{ margin-bottom:12px; }
+.reserve-form .size-readout .cap{ margin:0; }
+.reserve-form .size-readout a{ border-bottom:0.5px solid var(--hair); }
+.reserve-form button{ align-self:flex-start; }
+.confirmed{
+  background:var(--sumi); color:var(--paper);
+  padding:clamp(56px,9vw,110px) clamp(24px,4vw,64px); text-align:center;
+}
+.confirmed .seal{
+  width:66px; height:66px; border:0.5px solid var(--hair-rev);
+  display:flex; align-items:center; justify-content:center; margin:0 auto 32px;
+}
+.confirmed .seal span{ font-family:var(--jp); font-weight:500; font-size:30px; color:var(--paper); }
+.confirmed h3{ color:var(--paper); }
+.confirmed p{ font-size:16px; line-height:1.7; margin:0 auto; max-width:40ch; color:var(--paper); }
+[hidden]{ display:none !important; }
+
+/* ── 09 ────────────────────────────────────────────────────────────────── */
+#ch9{ padding-bottom:clamp(48px,6vw,72px); }
+#ch9 figure{ margin:0 0 32px; }
+.credits{ border-top:0.5px solid var(--hair); padding-top:20px; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr)); gap:20px; }
+.credits .m2{ margin:0 0 6px; }
+.credits .val{ font-style:italic; font-size:13.5px; line-height:1.65; margin:0; }
+
+/* ── Contents strip (end of 02) ────────────────────────────────────────── */
+.contents{ display:block; border-top:0.5px solid var(--hair); padding-top:28px; margin-top:clamp(48px,7vw,96px); }
+.contents-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr)); gap:clamp(20px,3vw,40px); }
+.contents-grid a{ display:block; border-top:0.5px solid var(--hair); padding-top:16px; }
+.contents-grid .m2{ color:var(--sumi); margin:0 0 10px; }
+.contents-grid .name{ font-style:italic; font-size:18px; line-height:1.3; margin:0 0 8px; }
+.contents-grid .cap{ margin:0; }
+.confirmed a{ border-bottom:0.5px solid var(--hair-rev); }
+.confirmed a:hover{ color:var(--paper); }
+.credits a, .reserve-form .cap a{ border-bottom:0.5px solid var(--hair); }
+
+/* ── Sign-up bar (phones only) ─────────────────────────────────────────── */
+.stick{ display:none; }
+
+/* ── Phones ────────────────────────────────────────────────────────────── */
+@media (max-width:700px){
+  /* Darker stone: small captions and labels clear 4.5:1 on paper. */
+  :root{ --stone:#6A6058; }
+  .m2{ font-size:11px; letter-spacing:1.3px; }
+  section{ padding:56px 0; }
+  /* Summary first: the text of chapter 02 comes before its plates. */
+  #ch2 .two > figure{ order:2; }
+  /* Wordmark alone: the stacked subtitle is too small to read at this width. */
+  #lockup-header .divider, #lockup-header .sub{ display:none; }
+  /* 44px touch targets without moving anything. */
+  .nav a, footer a, .credits a, .confirmed a, .reserve-form .cap a{ position:relative; }
+  .nav a::after, footer a::after, .credits a::after, .confirmed a::after, .reserve-form .cap a::after{
+    content:''; position:absolute; left:-6px; right:-6px; top:50%; height:44px; transform:translateY(-50%);
+  }
+  .stick{
+    display:block; position:fixed; left:0; right:0; bottom:0; z-index:40;
+    background:var(--sumi); color:var(--paper); text-align:center;
+    font-family:var(--mono); font-size:11px; letter-spacing:1.8px; text-transform:uppercase;
+    padding:17px 16px calc(17px + env(safe-area-inset-bottom, 0px));
+    transition:transform 200ms ease;
+  }
+  .stick:hover{ color:var(--paper); }
+  .stick.is-away{ transform:translateY(100%); }
+  main > footer{ padding-bottom:112px; }
+}
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+footer{ border-top:0.5px solid var(--hair); padding:32px 0 48px; display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:baseline; }
+
+/* ── Brand lockups (ported from the design system) ─────────────────────── */
+.lockup{ display:inline-flex; align-items:center; color:var(--sumi); }
+.lockup .word{ font-family:var(--serif); font-style:italic; font-weight:400; line-height:1; letter-spacing:0; font-feature-settings:"kern" 1,"liga" 1,"calt" 1; }
+.lockup .word span{ display:inline-block; }
+.lockup .word-box{ display:flex; align-items:center; }
+.lockup .divider{ width:1px; background:currentColor; opacity:0.4; }
+.lockup .sub{ font-family:var(--mono); font-weight:400; line-height:1; text-transform:uppercase; text-align:left; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; }
+.lockup .sub span{ white-space:nowrap; }
+.lockup .sub span span{ display:inline-block; }
+.wordmark{ font-family:var(--serif); font-style:italic; font-weight:400; line-height:1; letter-spacing:0; color:var(--sumi); font-feature-settings:"kern" 1,"liga" 1,"calt" 1; }
+.wordmark span{ display:inline-block; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<a class="sr-only" href="#ch1">Skip to content</a>
+
+<!-- ═══ TABLE OF CONTENTS RAIL ═══ -->
+<nav class="rail" aria-label="Chapters">
+  <a href="#ch1"><span>01</span><span class="rail-name">Sign</span></a>
+  <a href="#ch2"><span>02</span><span class="rail-name">The garment</span></a>
+  <a href="#ch3"><span>03</span><span class="rail-name">Ichinomiya</span></a>
+  <a href="#ch4"><span>04</span><span class="rail-name">The mill</span></a>
+  <a href="#ch6"><span>05</span><span class="rail-name">The cotton</span></a>
+  <a href="#ch6"><span>06</span><span class="rail-name">The knit</span></a>
+  <a href="#ch7"><span>07</span><span class="rail-name">Specs</span></a>
+  <a href="#ch8"><span>08</span><span class="rail-name">First run</span></a>
+  <a href="#ch9"><span>09</span><span class="rail-name">Colophon</span></a>
+</nav>
+
+<main>
+<header>
+  <a href="#ch1" aria-label="Kizashi — underwear made in Japan">
+    <!-- StackedLockup, size 20 -->
+    <div class="lockup" id="lockup-header" style="gap:8.4px">
+      <div class="word-box" style="height:15.6px">
+        <div class="word" style="font-size:20px"><span>k</span><span>i</span><span>z</span><span style="margin-left:-0.028em">a</span><span style="margin-left:-0.006em">s</span><span style="margin-left:-0.006em">h</span><span>i</span></div>
+      </div>
+      <div class="divider" style="height:15.6px"></div>
+      <div class="sub" style="font-size:6.8px;height:15.6px">
+        <span class="line-a" style="letter-spacing:1.6px"><span>u</span><span style="margin-left:-0.1px">n</span><span style="margin-left:-0.5px">d</span><span style="margin-left:-1.2px">e</span><span style="margin-left:-1px">r</span><span style="margin-left:-0.6px">w</span><span style="margin-left:-0.6px">e</span><span style="margin-left:-2px">a</span><span style="margin-left:-1px">r</span></span>
+        <span class="line-b" style="letter-spacing:1.6px;word-spacing:0"><span>m</span><span style="margin-left:-0.3px">a</span><span style="margin-left:-0.6px">d</span><span style="margin-left:-0.8px">e</span><span style="margin-left:-0.3px">&#160;</span><span>i</span><span style="margin-left:-0.9px">n</span><span>&#160;</span><span>j</span><span>a</span><span style="margin-left:-0.3px">p</span><span style="margin-left:-1.2px">a</span><span>n</span></span>
+      </div>
+    </div>
+  </a>
+  <div class="nav m1">
+    <a href="#ch2">The garment</a>
+    <a href="#ch4">The makers</a>
+    <a href="#ch8" class="reserve">Be first to know</a>
+  </div>
+</header>
+
+<!-- ═══ 01 · THE FIRST SIGN ═══ -->
+<section id="ch1" data-chapter="1">
+  <div class="two">
+    <div>
+      <p class="m1" style="margin:0 0 28px">Kizashi &#183; &#20806; &#183; Volume One</p>
+      <h1>The first<br>sign.</h1>
+      <hr class="rule">
+      <p class="lede">Your first layer is where the day begins. Ours starts at a single farm, with a rare cotton that exists only by the will of a few who choose the harder path, year after year.</p>
+      <p class="m2" style="margin:56px 0 0">Scroll &#8212; or read the captions only</p>
+    </div>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="kizashi-assets/cover-morning.webp">
+        <img class="plate" src="kizashi-assets/cover-morning.jpg" width="1300" height="1625" alt="Morning, before the day begins" decoding="async">
+      </picture>
+      <figcaption>
+        <span class="m2">Pl. 1</span>
+        <span class="cap">Kizashi means the first sign of a change you feel before you can name it. What we feel is people turning back toward what is made well. It begins in a garment nobody sees.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══ 02 · THE GARMENT ═══ -->
+<section id="ch2" data-chapter="2">
+  <div class="folio">
+    <span class="m1">Chapter 02</span><hr><span class="m1">The garment</span>
+  </div>
+
+  <div class="two">
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="kizashi-assets/img-drawer.webp">
+        <img class="plate" src="kizashi-assets/img-drawer.jpg" width="1300" height="1625" alt="Placeholder image: folded cloth in a drawer" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>
+        <span class="m2">Pl. 2</span>
+        <span class="cap">A rare cotton from a single grower, knitted slowly in Ichinomiya on machines only a few workshops kept.</span>
+      </figcaption>
+      <picture>
+        <source type="image/webp" srcset="kizashi-assets/img-brief-still.webp">
+        <img class="plate" src="kizashi-assets/img-brief-still.jpg" width="1300" height="1625" alt="Placeholder image: folded cloth in morning light" loading="lazy" decoding="async" style="margin-top:clamp(24px,3vw,40px)">
+      </picture>
+      <figcaption>
+        <span class="m2">Pl. 3</span>
+        <span class="cap">Good foundations are built daily. The layer you wear most deserves the same intention as the one everyone sees.</span>
+      </figcaption>
+    </figure>
+    <div>
+      <p class="m1" style="margin:0 0 12px">Boxer brief &#183; Kinari</p>
+      <h2 style="margin:0 0 24px">A daily decision,<br>quietly made.</h2>
+      <p class="body"><b>Good foundations are built daily.</b> Nobody sees the first thing you put on, which is what makes it yours: subtle, intentional choices solidify over time, until composure is not something you summon in the moment but what is already underneath you.</p>
+      <p class="body gap"><b>A single grower in the world.</b> Ultimate Pima Cotton is an organic Sea Island variety that stands a month longer in the field, yields less per acre, and is grown for a single spinner in the world. It sits at the top of the extra-long staple range &#8212; one to two percent of the global crop &#8212; and long fibre spins fine without being twisted hard, so what sits against your skin is smooth and cool.</p>
+      <p class="body"><b>Knitted in Japan on small&#8209;diameter machines.</b> Only a few workshops in Ichinomiya kept theirs when the industry went after volume. They run slowly and without tension, so the loop takes in air: the stretch is in the cloth itself, not added to it, and the fabric breaks in month by month, to you rather than to a size.</p>
+      <p class="body"><b>The layer you wear most.</b> Worn for more hours than anything else you own, and usually the one you spend the least on. Your hardest working layer deserves the same intention as your most visible one.</p>
+      <p class="body gap"><b>Your foundation.</b> One pair, cut from the Ichinomiya cloth in kinari: flat seams, a knitted waistband from the same yarn, nothing printed on the outside. Released when the cloth is right, not on a season.</p>
+
+
+      <div class="cta">
+        <a href="#ch8" class="sumi-btn">Be first to know</a>
+        <span class="m2">First run, 2027</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="contents" aria-label="Read further">
+    <p class="m1" style="margin:0 0 28px">Read further &#8212; the people and the method behind it</p>
+    <div class="contents-grid">
+      <a href="#ch3"><p class="m2">03</p><p class="name">Ichinomiya</p><p class="cap">Ten generations of textile knowledge.</p></a>
+      <a href="#ch4"><p class="m2">04</p><p class="name">The mill</p><p class="cap">The hands that never let go.</p></a>
+      <a href="#ch5"><p class="m2">05</p><p class="name">The cotton</p><p class="cap">A slower crop, grown on purpose.</p></a>
+      <a href="#ch6"><p class="m2">06</p><p class="name">The knit</p><p class="cap">Slow is the whole point.</p></a>
+      <a href="#ch7"><p class="m2">07</p><p class="name">Specs</p><p class="cap">Fabric and care.</p></a>
+    </div>
+  </nav>
+</section>
+
+<!-- ═══ 03 · ICHINOMIYA ═══ -->
+<section id="ch3" data-chapter="3">
+  <div class="folio">
+    <span class="m1">Chapter 03</span><hr><span class="m1">Ichinomiya</span>
+  </div>
+  <div class="two">
+    <div>
+      <h2>Ten generations of<br>textile knowledge.</h2>
+      <p class="jp">&#24859;&#30693;&#30476;&#19968;&#23470;&#24066;</p>
+      <p class="body">Ichinomiya sits on the plain north of Nagoya, between the Kiso river and the mountains. Cloth built the place. This plain has woven cotton for some three hundred years, about ten generations, and silk before that. It turned to wool at the end of the nineteenth century, and it is still one of Japan&#8217;s best&#8209;known textile districts.</p>
+      <p class="body">Then the industry learned to move faster. Mills re&#8209;equipped for output, machines came off the floor, and in many places the knowledge held in the hands that ran them went quiet. Cloth that had taken a century to learn how to make became difficult to find anywhere.</p>
+      <p class="body">In Ichinomiya some of it never left. A few workshops went on believing that the right way of making a thing is worth protecting even when everything around you argues for the faster one. That method was available to them every year, and every year they chose the better cloth. We came here because the fabric we wanted cannot be ordered. It has to be made by people who still know how.</p>
+    </div>
+    <figure>
+      <picture>
+        <source type="image/webp" srcset="kizashi-assets/img-mill-exterior.webp">
+        <img class="plate" src="kizashi-assets/img-mill-exterior.jpg" width="1300" height="867" alt="Placeholder image: a mill building at dusk" loading="lazy" decoding="async">
+      </picture>
+      <figcaption>
+        <span class="m2">Pl. 4</span>
+        <span class="cap">When the industry moved on, a few workshops in Ichinomiya stayed with the slower method.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══ 04 · THE MILL ═══ -->
+<section id="ch4" data-chapter="4">
+  <div class="folio">
+    <span class="m1">Chapter 04</span><hr><span class="m1">The mill</span>
+  </div>
+
+  <figure class="lead-plate">
+    <picture>
+      <source type="image/webp" sizes="100vw"
+              srcset="kizashi-assets/mill-01-machines.webp 1300w, kizashi-assets/mill-01-machines@2x.webp 2600w">
+      <img src="kizashi-assets/mill-01-machines.jpg" sizes="100vw"
+           srcset="kizashi-assets/mill-01-machines.jpg 1300w, kizashi-assets/mill-01-machines@2x.jpg 2600w"
+           width="1300" height="975" alt="Small-diameter circular knitting machine under inspection" loading="lazy" decoding="async">
+    </picture>
+    <div class="cap-grid">
+      <span><span class="m2">Pl. 5</span><span class="cap" style="max-width:74ch">Reading the cloth as it comes off a small-diameter cylinder at Imaeda Meriyasu, Ichinomiya. Every machine here has its own character: the same yarn on two of them gives two different cloths, and after seventy years on this floor the workshop can tell which is which at a glance. None of it is written down. Photographed on our visit.</span></span>
+    </div>
+  </figure>
+
+  <div class="two">
+    <div>
+      <h2>The hands that<br>never let go.</h2>
+      <p class="jp">&#20170;&#26525;&#12513;&#12522;&#12516;&#12473;&#26666;&#24335;&#20250;&#31038; &#183; &#23567;&#21475;&#24452;&#20024;&#32232;&#12415;&#27231;</p>
+      <p class="body">Our fabric is being developed with Imaeda Meriyasu, a knitting works founded in Ichinomiya more than seventy years ago and still running in the same district, Imaise&#8209;cho.</p>
+      <p class="body">When the industry re&#8209;equipped with large&#8209;diameter machines and went after output, Imaeda kept its small&#8209;diameter ones and kept them working. Few workshops in Japan still hold machines of this size; fewer still have people who know them. And the machines are only half of what was saved. Each one has its own individuality, the cloth shifts with the humidity in the room, and it takes years on the floor to know what a given cylinder will give you on a given day. The machines and the people who understand them were kept together here. Neither one is much use without the other.</p>
+      <p class="body">There was an easier version of this job available every year. Faster cylinders, a coarser yarn, a finish that imitates a good hand instead of building one. Every one of those saves real money and none of them were taken, because the day is measured here by whether the cloth came off right. Seventy years of that is not sentiment. It is will, held for the principle rather than the return.</p>
+      <p class="body">So we are not buying metres from a catalogue. We are building a fabric with them from the thread up, setting count, gauge, tension and finish, and trial lengths come back until the hand is right. We can only have that conversation because they held on to the ability to have it long before we came asking.</p>
+    </div>
+    <div class="stack">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="kizashi-assets/mill-03-aisle.webp">
+          <img class="plate photo" src="kizashi-assets/mill-03-aisle.jpg" width="1300" height="1727" alt="Row of small-diameter circular knitting machines" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>
+          <span class="m2">Pl. 6</span>
+          <span class="cap">The knitting floor. Machines this size were set aside across the industry in the move to volume. These are still maintained, still understood, and still run every day.</span>
+        </figcaption>
+      </figure>
+      <div class="noted">
+        <p class="m2" style="margin:0 0 12px">The workshop&#8217;s own word for it</p>
+        <p class="kanji">&#26412;&#29289;</p>
+        <p class="cap" style="margin:0">Honmono, the real thing. Imaeda&#8217;s own word for what they held on to while the industry went after price and speed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 · THE COTTON ═══ -->
+<section id="ch5" data-chapter="5">
+  <div class="folio">
+    <span class="m1">Chapter 05</span><hr><span class="m1">The cotton</span>
+  </div>
+
+  <div class="two" style="margin-bottom:clamp(40px,6vw,80px)">
+    <div>
+      <h2>A slower crop,<br>grown on purpose.</h2>
+      <p class="jp">&#12450;&#12523;&#12486;&#12451;&#12513;&#12452;&#12488;&#12500;&#12510; &#183; &#36229;&#38263;&#32209;</p>
+      <p class="body">Before the yarn there is a field. The fibre is Ultimate Pima, a Sea Island variety grown organically in New Mexico by the Alvarez family. Dorsey Alvarez grows it for one customer in the world: Taisho Boseki, spinning in the Senshu district of Osaka since 1918, and one of the few left there after the region&#8217;s mills followed cheaper labour overseas.</p>
+      <p class="body">By the measures a farm is usually judged on, the crop makes no sense. It stands a month longer in the field than Upland cotton and yields less per acre than Supima. It is grown because two people decide to grow it every year: a farm that gives a field to a fibre it believes in, and a spinner whose whole business is quality. What comes off that field is extra&#8209;long staple &#8212; a fibre of 35 mm and over, one to two percent of the world&#8217;s cotton &#8212; and it sits at the top of that range for length and for strength, which is what lets it be spun fine without ever having to be made hard.</p>
+      <p class="body">Taisho Boseki works in small runs across a wider range of cottons than anyone, on machines it has kept rather than replaced &#8212; among them a ring frame from 1953 that turns at a third the output of a modern one and puts almost no stress on the fibre. Yarn there is made to order from the raw cotton up, not chosen from a list. Imaeda buys that cotton from Taisho Boseki and knits it into our fabric in Ichinomiya.</p>
+    </div>
+    <div class="stack">
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="kizashi-assets/mill-02-yarn.webp">
+          <img class="plate photo" src="kizashi-assets/mill-02-yarn.jpg" width="1300" height="1727" alt="Yarn cones on the creel" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>
+          <span class="m2">Pl. 7</span>
+          <span class="cap">The yarn store at Imaeda Meriyasu. A single thread is drawn from each cone up to the cylinder.</span>
+        </figcaption>
+      </figure>
+      <blockquote class="quote">
+        <p class="m2">In the spinner&#8217;s words &#183; Taisho Boseki</p>
+        <p>Dorsey Alvarez grows this cotton for us alone, and takes the time and trouble over it. What comes back is our pride.</p>
+      </blockquote>
+    </div>
+  </div>
+
+  <div class="chain">
+    <p class="m1" style="margin:0 0 28px">THE CHAIN &#8212; EACH CHOOSING THE PATH TO KEEP THE QUALITY ALIVE</p>
+    <div class="chain-grid">
+      <div>
+        <p class="m2">i &#183; Grown</p>
+        <p class="name">Alvarez Farms</p>
+        <p class="cap">New Mexico, USA. A month longer in the field and less per acre, grown for the fibre it gives.</p>
+      </div>
+      <div>
+        <p class="m2">ii &#183; Held</p>
+        <p class="name">Taisho Boseki</p>
+        <p class="cap">Senshu, Osaka. Spinning since 1918, and the one buyer the crop is grown for, renewing it season after season.</p>
+      </div>
+      <div>
+        <p class="m2">iii &#183; Knitted</p>
+        <p class="name">Imaeda Meriyasu</p>
+        <p class="cap">Ichinomiya, Aichi. Small&#8209;diameter machines, run slow by people who know them.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 06 · THE KNIT — sumi reverse ═══ -->
+<section id="ch6" data-chapter="6">
+  <div class="inner">
+    <div class="folio">
+      <span class="m1">Chapter 06</span><hr><span class="m1">The knit</span>
+    </div>
+    <div class="two">
+      <div>
+        <h2>Slow is the<br>whole point.</h2>
+        <p class="jp">&#12470;&#12483;&#12463;&#12522;&#12392;&#12289;&#12381;&#12375;&#12390;&#12422;&#12387;&#12367;&#12426;&#12392;</p>
+        <p class="body">A small&#8209;diameter machine takes less yarn at a time and turns slower than a large one. Judged on output it was always going to lose, and that is why most of the industry moved past it: fewer metres a day, more hours of attention for every length of cloth.</p>
+        <p class="body">What it gives back is the loop. Knitted slowly and without tension, the fabric takes in air as it forms, and comes off the cylinder with real stretch and volume. Worn, it moves with you rather than holding its own shape against you. You cannot get the same result by slowing a large machine down. The geometry is different.</p>
+        <p class="body">Fine cotton has a pace of its own as well. Run it faster than it wants to go and you flatten the quality a year of farming produced. Left at its own speed, it keeps everything it has. Those extra minutes per length are what the rest of the industry shortcuts. Imaeda does not.</p>
+      </div>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="kizashi-assets/img-detail.webp">
+          <img class="plate plain" src="kizashi-assets/img-detail.jpg" width="1300" height="1625" alt="Placeholder image: knitted fabric, close up" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>
+          <span class="m2">Pl. 8</span>
+          <span class="cap">The softness is the loop itself, knitted slowly and holding air, not a finish added afterwards.</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 07 · SPECS ═══ -->
+<section id="ch7" data-chapter="7">
+  <div class="folio">
+    <span class="m1">Chapter 07</span><hr><span class="m1">Specs</span>
+  </div>
+  <div class="two narrow">
+    <div>
+      <p class="col-head">Fabric</p>
+      <div class="spec"><span class="m2">Fibre</span><span class="val">Ultimate Pima, organic, USA</span></div>
+      <div class="spec"><span class="m2">Farm</span><span class="val">Alvarez Farms, New Mexico</span></div>
+      <div class="spec"><span class="m2">Cotton from</span><span class="val">Taisho Boseki, Osaka</span></div>
+      <div class="spec"><span class="m2">Knit</span><span class="val">Small&#8209;diameter circular</span></div>
+      <div class="spec"><span class="m2">Knitted in</span><span class="val">Ichinomiya, Aichi, Japan</span></div>
+    </div>
+    <div>
+      <p class="col-head">Care</p>
+      <p class="body">Wash cool, inside out, with like colours. Line dry in shade. No tumble dryer, no bleach, no softener &#8212; softener sits on the fibre and takes away the thing you bought.</p>
+      <p class="body">Slow&#8209;knitted cotton relaxes with wear and recovers in the wash. It will settle into you over the first month. Full care instructions ship with the garment.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 · FIRST RUN ═══ -->
+<section id="ch8" data-chapter="8">
+  <div class="folio">
+    <span class="m1">Chapter 08</span><hr><span class="m1">First run</span>
+  </div>
+
+  <div class="two narrow" id="reserve-block">
+    <div>
+      <h2 style="margin:0 0 24px">Be first<br>to know.</h2>
+      <p class="body">The first run is small and made once, at the speed the cloth takes. Leave your email and we will write to you when it is released, before anyone else.</p>
+      <p class="cap" style="max-width:44ch">No payment is taken now.</p>
+    </div>
+    <form class="reserve-form" id="reserve-form" novalidate>
+      <label>
+        <span class="m2">Email</span>
+        <input type="email" name="email" id="f-email" autocomplete="email" required>
+      </label>
+      <p class="cap" id="form-error" role="status" style="margin:0" hidden></p>
+      <button type="submit" class="sumi-btn">Be first to know</button>
+    </form>
+  </div>
+
+  <div class="confirmed" id="reserve-confirmed" hidden>
+    <div class="seal"><span>&#20806;</span></div>
+    <h3>You are on the list.</h3>
+    <p>We will write when the first run is released. For progress in the meantime, follow <a href="https://www.instagram.com/kizashi.co/" target="_blank" rel="noopener">@kizashi.co</a> on Instagram.</p>
+  </div>
+</section>
+
+<!-- ═══ 09 · COLOPHON ═══ -->
+<section id="ch9" data-chapter="9">
+  <div class="folio">
+    <span class="m1">Chapter 09</span><hr><span class="m1">Colophon</span>
+  </div>
+  <div class="two narrow">
+    <div>
+      <h2 style="margin:0 0 24px">What their care<br>leaves us.</h2>
+      <p class="body">It would have been quicker to buy fabric. Good fabric exists, and a decent garment could have been cut from it and sold this year.</p>
+      <p class="body">We went the other way because underwear is the one thing you wear against the skin all day and never show anyone. There is no styling to hide behind and no photograph that makes it better than it is. It is either right in the hand or it is not, and that is decided at the yarn.</p>
+      <p class="body gap">Everything in this book rests on people who cared more about the result than the economics. A farm that gives a field to a difficult fibre. A spinner who renews the contract that keeps it in the world. A workshop that kept its small machines turning after the industry had moved on, and people who stayed long enough to know them properly. None of them was thanked for it at the time, and any one of them could have stopped. That all four are still here, and still within reach of each other, is most of the reason this fabric can be made.</p>
+      <p class="lede">Nobody will ever see it on you. What you will feel is the care of the people who made it possible, and there are more of us looking for that now. Kizashi is the first sign of it.</p>
+    </div>
+    <div>
+      <figure>
+        <picture>
+          <source type="image/webp" srcset="kizashi-assets/img-master-hands.webp">
+          <img class="plate" src="kizashi-assets/img-master-hands.jpg" width="1300" height="1625" alt="Placeholder image: hands folding cloth" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>
+          <span class="m2">Pl. 9</span>
+          <span class="cap">The cloth is judged by hand long before it is judged by instrument.</span>
+        </figcaption>
+      </figure>
+      <div class="credits">
+        <div>
+          <p class="m2">Knitting</p>
+          <p class="val">Imaeda Meriyasu Co., Ltd., Imaise&#8209;cho, Ichinomiya, Aichi</p>
+        </div>
+        <div>
+          <p class="m2">Cotton</p>
+          <p class="val">Ultimate Pima &#183; Alvarez Farms &#183; Taisho Boseki</p>
+        </div>
+        <div>
+          <p class="m2">Photography</p>
+          <p class="val">Pl. 5&#8211;7 photographed on the floor at Imaeda Meriyasu. All other plates are placeholders, to be replaced by photography.</p>
+        </div>
+        <div>
+          <p class="m2">Instagram</p>
+          <p class="val"><a href="https://www.instagram.com/kizashi.co/" target="_blank" rel="noopener">@kizashi.co</a></p>
+        </div>
+        <div>
+          <p class="m2">Edition</p>
+          <p class="val">Volume One &#183; Boxer brief, kinari &#183; first run, 2027</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <!-- Wordmark, size 18 -->
+  <div class="wordmark" style="font-size:18px"><span>k</span><span>i</span><span>z</span><span style="margin-left:-0.028em">a</span><span style="margin-left:-0.006em">s</span><span style="margin-left:-0.006em">h</span><span>i</span></div>
+  <span class="m2">Released when ready, not on a season</span>
+  <a href="https://www.instagram.com/kizashi.co/" class="m2" target="_blank" rel="noopener">Instagram &#183; @kizashi.co</a>
+  <a href="#ch1" class="m2">Back to the first page</a>
+</footer>
+
+</main>
+
+<a class="stick is-away" id="stick" href="#ch8">Be first to know</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ── Lockup width-match (ported verbatim from StackedLockup) ─────────── */
+  var DEFAULT_LS = 1.6, MIN_LS = 0.6;
+  var WS_CAP_LARGE = 0.50, WS_CAP_SMALL = 0.30, WS_TIER = 10;
+
+  function matchLockup(root) {
+    var a = root.querySelector('.line-a'), b = root.querySelector('.line-b');
+    if (!a || !b) return;
+    var subSize = parseFloat(getComputedStyle(root.querySelector('.sub')).fontSize);
+    var lineB = 'made in japan';
+    a.style.letterSpacing = DEFAULT_LS + 'px';
+    b.style.letterSpacing = DEFAULT_LS + 'px';
+    b.style.wordSpacing = '0px';
+    var aW = a.getBoundingClientRect().width;
+    var bW = b.getBoundingClientRect().width;
+    var ls = DEFAULT_LS, wsReduction = 0;
+    if (bW > aW) {
+      var delta = bW - aW;
+      var numSpaces = 2;
+      var capRatio = subSize >= WS_TIER ? WS_CAP_LARGE : WS_CAP_SMALL;
+      wsReduction = Math.min(delta / numSpaces, subSize * capRatio);
+      delta -= wsReduction * numSpaces;
+      var gaps = lineB.length - 1;
+      if (delta > 0 && gaps > 0) ls = Math.max(MIN_LS, DEFAULT_LS - delta / gaps);
+    }
+    b.style.letterSpacing = ls + 'px';
+    b.style.wordSpacing = -wsReduction + 'px';
+  }
+
+  var lockup = document.getElementById('lockup-header');
+  if (lockup) {
+    matchLockup(lockup);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { matchLockup(lockup); });
+    }
+    window.addEventListener('resize', function () { matchLockup(lockup); });
+  }
+
+  /* ── Rail: active chapter + ink inversion over the sumi panel ────────── */
+  var sections = document.querySelectorAll('[data-chapter]');
+  var railLinks = document.querySelectorAll('.rail a[href^="#ch"]');
+  var panel = document.getElementById('ch6');
+  var active = 0, darkKey = '';
+
+  function syncActive() {
+    if (!sections.length) return;
+    var line = window.innerHeight * 0.4;
+    var n = parseInt(sections[0].getAttribute('data-chapter'), 10) || 1;
+    for (var i = 0; i < sections.length; i++) {
+      var r = sections[i].getBoundingClientRect();
+      if (r.top <= line && r.bottom > line * 0.25) {
+        var v = parseInt(sections[i].getAttribute('data-chapter'), 10);
+        if (v) n = v;
+      }
+    }
+    if (n !== active) {
+      active = n;
+      for (var j = 0; j < railLinks.length; j++) {
+        var on = (j + 1) === n;
+        railLinks[j].classList.toggle('is-active', on);
+        if (on) { railLinks[j].setAttribute('aria-current', 'true'); }
+        else { railLinks[j].removeAttribute('aria-current'); }
+      }
+    }
+  }
+
+  function syncInk() {
+    if (!panel || !railLinks.length) return;
+    var p = panel.getBoundingClientRect();
+    var flags = [];
+    for (var i = 0; i < railLinks.length; i++) {
+      var r = railLinks[i].getBoundingClientRect();
+      var mid = r.top + r.height / 2;
+      var over = r.right > p.left && r.left < p.right;
+      flags.push(over && mid > p.top && mid < p.bottom);
+    }
+    var key = flags.join('');
+    if (key !== darkKey) {
+      darkKey = key;
+      for (var j = 0; j < railLinks.length; j++) {
+        railLinks[j].classList.toggle('on-sumi', flags[j]);
+      }
+    }
+  }
+
+  /* Phone sign-up bar: shown once the cover is passed, put away while the
+     sign-up chapter itself is on screen. */
+  var stick = document.getElementById('stick');
+  var signup = document.getElementById('ch8');
+  function syncStick() {
+    if (!stick || !signup) return;
+    var r = signup.getBoundingClientRect();
+    var formOnScreen = r.top < window.innerHeight && r.bottom > 0;
+    var pastCover = window.scrollY > window.innerHeight * 0.5;
+    stick.classList.toggle('is-away', formOnScreen || !pastCover);
+  }
+
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { syncActive(); syncInk(); syncStick(); ticking = false; });
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  /* ── First-run sign-up ─────────────────────────────────────────────────────────── */
+  var form = document.getElementById('reserve-form');
+  var block = document.getElementById('reserve-block');
+  var confirmed = document.getElementById('reserve-confirmed');
+  var err = document.getElementById('form-error');
+
+  /* Where the visitor came from, if an ad tagged the link (?ref=…). */
+  var ref = (function () {
+    try { return (new URLSearchParams(location.search).get('ref') || '').slice(0, 60); }
+    catch (e) { return ''; }
+  })();
+
+  var cfg = window.KIZASHI || {};
+
+  function track(fbEvent, gaEvent, params) {
+    params = params || {};
+    if (window.fbq && cfg.pixelId) { try { fbq('track', fbEvent, params); } catch (e) {} }
+    if (window.gtag && cfg.ga4Id) { try { gtag('event', gaEvent, params); } catch (e) {} }
+  }
+
+  /* CTA clicks — the links that send someone to the sign-up form. */
+  var ctas = document.querySelectorAll('a.sumi-btn[href="#ch8"], .nav a.reserve, a.stick');
+  for (var c = 0; c < ctas.length; c++) {
+    ctas[c].addEventListener('click', function () {
+      track('AddToCart', 'cta_click', {
+        content_name: 'KZ-01', ref: ref, location: this.className || 'nav'
+      });
+    });
+  }
+
+  /* Mailchimp accepts a JSONP request, which lets the page stay put and
+     swap in the confirmation panel instead of navigating away. */
+  function subscribe(data, done) {
+    if (!cfg.mailchimpUrl) { done({ result: 'error', msg: 'notwired' }); return; }   // list not connected yet: never claim a sign-up that was not saved
+    var cb = 'kz_' + Date.now();
+    var q = cfg.mailchimpUrl.replace('/post?', '/post-json?')
+      + '&EMAIL=' + encodeURIComponent(data.email)
+      + '&REF='   + encodeURIComponent(data.ref)
+      + '&c=' + cb;
+    var s = document.createElement('script');
+    var settled = false;
+    function finish(result) {
+      if (settled) return;
+      settled = true;
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (s.parentNode) s.parentNode.removeChild(s);
+      done(result);
+    }
+    window[cb] = function (r) { finish(r); };
+    s.onerror = function () { finish({ result: 'error', msg: 'network' }); };
+    setTimeout(function () { finish({ result: 'error', msg: 'timeout' }); }, 10000);
+    s.src = q;
+    document.body.appendChild(s);
+  }
+
+  function showConfirmed() {
+    block.hidden = true;
+    confirmed.hidden = false;
+    confirmed.setAttribute('tabindex', '-1');
+    confirmed.focus();
+    onScroll();
+  }
+
+  if (form) {
+    var submitBtn = form.querySelector('button[type=submit]');
+    var submitLabel = submitBtn ? submitBtn.textContent : '';
+    var sending = false;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sending) return;
+
+      var email = document.getElementById('f-email').value.trim();
+      var valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+      if (!valid) {
+        err.textContent = 'That email address does not look complete.';
+        err.hidden = false;
+        document.getElementById('f-email').focus();
+        return;
+      }
+      err.hidden = true;
+
+      var payload = { email: email, ref: ref };
+
+      sending = true;
+      if (submitBtn) { submitBtn.textContent = 'Sending'; submitBtn.disabled = true; }
+
+      subscribe(payload, function (result) {
+        sending = false;
+        if (submitBtn) { submitBtn.textContent = submitLabel; submitBtn.disabled = false; }
+
+        // Already on the list — treat as success.
+        var already = result && result.msg && /already subscribed/i.test(result.msg);
+
+        if (result && result.result === 'error' && !already) {
+          if (result.msg === 'notwired') {
+            err.innerHTML = 'Sign-ups are not open yet. For now, follow <a href="https://www.instagram.com/kizashi.co/" target="_blank" rel="noopener">@kizashi.co</a> on Instagram.';
+          } else {
+            err.textContent = /timeout|network/.test(result.msg || '')
+              ? 'That did not reach us. Check your connection and try once more.'
+              : 'That did not go through. Try again, or write to us directly.';
+          }
+          err.hidden = false;
+          return;
+        }
+
+        track('Lead', 'generate_lead', {
+          content_name: 'KZ-01', ref: ref
+        });
+        showConfirmed();
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
